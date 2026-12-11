@@ -1,0 +1,50 @@
+package pc_05;
+
+/*
+ * CC-232 - Semana 10 : Map para contar frecuencias.
+ * No se introduce una estructura nueva: se usa una tabla hash como Map.
+ */
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class MapSet0 {
+    // TODO(alumno): contar cuántas veces aparece cada palabra.
+    // LinkedHashMap conserva el orden de la primera aparición para una salida determinista.
+    static Map<String, Integer> frequencies(String[] words) {
+        Map<String, Integer> map = new LinkedHashMap<>();
+        for(String w : words){
+            if(map.get(w) == null){
+                map.put(w, 1);
+            }
+            else{
+                map.put(w, map.get(w) + 1);
+            }
+        }
+
+        return map;
+    }
+
+    static String mostFrequent(Map<String, Integer> frequencies) {
+        String best = null;
+        int bestCount = -1;
+        for(Map.Entry<String, Integer> entry : frequencies.entrySet()){
+            if(entry.getValue()>bestCount){
+                bestCount = entry.getValue();
+                best = entry.getKey();
+            }
+        }
+
+        return best;
+    }
+
+    public static void main(String[] args) {
+        String[] words = {"heap", "grafo", "tabla hash", "grafo", "heap", "grafo"};
+        try {
+            Map<String, Integer> result = frequencies(words);
+            System.out.println(result + " (esperado: {heap=2, grafo=3, tabla hash=1})");
+            System.out.println("más frecuente=" + mostFrequent(result) + " (esperado: grafo)");
+        } catch (UnsupportedOperationException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
