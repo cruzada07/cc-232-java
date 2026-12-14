@@ -117,7 +117,7 @@ public class Adu {
 
         public List<Integer> outEdges(int vertex){
             checkVertex(vertex);
-            List<Integer> result = new ArrayList<>(vertex);
+            List<Integer> result = new ArrayList<>();
             for(int destination = 0; destination<nVertices(); destination++){
                 if(matrix[vertex][destination]) result.add(destination);
             }
